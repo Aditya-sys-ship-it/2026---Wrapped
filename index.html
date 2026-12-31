@@ -1,151 +1,30 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#19070d">
-<meta name="description" content="A little collection of moments from 2026.">
-<title>Our Little World</title>
-<style>
-:root{--wine:#6f0927;--wine2:#a20d3d;--rose:#ef9aad;--cream:#fff0e5;--ink:#210a12;--gold:#e9c5a6}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#13070c;color:var(--cream);font-family:Georgia,'Times New Roman',serif}
-body{min-height:100svh;display:grid;place-items:center;padding:16px;overflow-x:hidden;background:radial-gradient(ellipse at 50% 44%,#501020 0,#260b14 40%,#10060b 78%)}
-button{font:inherit;cursor:pointer}
-button:focus-visible{outline:2px solid #ffe0e8;outline-offset:4px}
-.shell{position:relative;width:min(100%,420px);min-height:min(850px,calc(100svh - 32px));border:1px solid #9a3b55;border-radius:30px;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#a71943 0,#70102c 36%,#3a0b1b 74%,#260812 100%);box-shadow:0 0 0 5px #17070d,0 0 65px #a0143c55,inset 0 0 45px #f38ba022;display:flex;flex-direction:column}
-.shell:before,.shell:after{content:'✦';position:absolute;color:#f8bdca88;font-size:13px;animation:twinkle 3s ease-in-out infinite;pointer-events:none}
-.shell:before{top:8%;left:12%}.shell:after{right:10%;top:20%;animation-delay:1.3s}
-.topbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:#f9dbe2aa;font:11px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
-.topbar button{border:0;background:transparent;color:#ffe5eb;font-size:21px;width:30px}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:18px 22px 26px;position:relative}
-.screen{width:100%;display:none;text-align:center;animation:appear .55s ease both}.screen.active{display:block}
-.eyebrow{font:10px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#f5c0ce;margin-bottom:15px}
-.headline{font-size:clamp(31px,9vw,43px);line-height:1.07;font-weight:normal;margin:0 auto 13px;text-shadow:0 2px 18px #f2a4ba44;max-width:320px}
-.sub{font-size:14px;font-style:italic;color:#f4cbd4;line-height:1.55;margin:0 auto 25px;max-width:270px}
-.ornament{font-size:22px;color:#f7b9c8;margin:14px 0}
-.cta,.secondary{border:1px solid #f4b7c7aa;border-radius:30px;padding:12px 22px;color:#fff2f4;background:linear-gradient(110deg,#a70d3c,#d32b59 55%,#8a1035);box-shadow:0 8px 25px #17040d55,inset 0 1px #ffffff30;letter-spacing:.04em;font-size:13px;min-width:170px}
-.secondary{background:#4a1024aa;margin-top:10px;min-width:130px}
-.tiny{font:10px Arial,sans-serif;color:#f3bdca99;margin-top:18px;letter-spacing:.08em}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:28px 0 15px}
-.choice{border:1px solid #f4bac766;background:#3d0a1d66;border-radius:15px;padding:14px 5px 12px;color:#ffe8ed;min-height:108px;box-shadow:inset 0 0 20px #f4a6bc0a;transition:.2s}
-.choice:active{transform:scale(.96)}.choice .ico{display:block;font-size:27px;margin-bottom:9px}
-.choice b{display:block;font-size:12px;font-weight:normal}.choice small{display:block;font:9px Arial,sans-serif;color:#eab7c4;margin-top:5px}
-.frame{margin:18px auto 20px;width:min(250px,82%);padding:10px 10px 23px;background:#f4e4d8;transform:rotate(-2deg);box-shadow:0 15px 30px #15040b88;color:#4b1825}
-.photo{height:245px;background:linear-gradient(145deg,#5a1b30,#b85a70);display:grid;place-items:center;color:#f9dce2;font:12px Arial,sans-serif;position:relative;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover}.photo .placeholder{padding:20px;line-height:1.6}
-.caption{font-size:15px;margin-top:12px;font-style:italic}
-.letter{background:#f5e8d7;color:#5c2530;padding:24px 19px;text-align:left;max-width:300px;margin:20px auto 18px;box-shadow:0 15px 30px #15040b88;transform:rotate(1deg);font-size:15px;line-height:1.65;min-height:235px}
-.letter .to{font-style:italic;font-size:19px;margin-bottom:12px}.letter .body{white-space:pre-wrap}.letter .sign{text-align:right;margin-top:17px;font-style:italic}
-.vinyl-wrap{height:245px;display:grid;place-items:center;margin:12px auto}
-.vinyl{width:218px;height:218px;border-radius:50%;background:repeating-radial-gradient(circle,#100d12 0 3px,#29252b 4px 5px,#100d12 6px 8px);box-shadow:0 15px 35px #13040a99;position:relative;animation:spin 8s linear infinite paused}
-.vinyl.playing{animation-play-state:running}
-.vinyl:before{content:'';position:absolute;inset:36%;border-radius:50%;background:#f1d9c9;border:5px solid #d1a9a0;box-shadow:0 0 0 3px #25131a}
-.vinyl:after{content:'OUR\A 2026\A RECAP';white-space:pre;position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#70243a;font:10px Arial,sans-serif;letter-spacing:.13em;line-height:1.4}
-.heart{font-size:82px;line-height:1.3;color:#ffb5c6;text-shadow:0 0 18px #ff7c9f,0 0 40px #fa477b;animation:heartbeat 1.5s ease-in-out infinite}
-.footer{height:34px;display:flex;align-items:center;justify-content:center;color:#f3c0ce77;font:9px Arial,sans-serif;letter-spacing:.2em}
-#loginGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse,#501020,#10060b);color:#fff0e5;text-align:center;padding:25px;font-family:Georgia,serif}
-#loginGate button{padding:14px 25px;border:1px solid #f4b7c7;border-radius:30px;background:#a70d3c;color:white;font-size:15px}
-#loginGate button:disabled{opacity:.65;cursor:wait}
-@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
-@media(max-height:700px){.shell{min-height:calc(100svh - 16px)}body{padding:8px}.headline{font-size:32px}.frame{margin:10px auto}.photo{height:180px}.vinyl-wrap{height:195px}.vinyl{width:180px;height:180px}.letter{min-height:190px;padding:16px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
 
-<!-- Google sign-in gate -->
-<div id="loginGate">
-  <div style="max-width:340px">
-    <div style="font-size:55px">♡</div>
-    <h1>Our Little World</h1>
-    <p>This space is only for the two of us.</p>
-    <button id="googleLogin" type="button">Continue with Google</button>
-    <p id="loginMessage" role="status" aria-live="polite" style="font-size:12px;margin-top:18px"></p>
-  </div>
-</div>
+/* ==========================================
+   SUPABASE GOOGLE AUTHENTICATION
+========================================== */
 
-<div class="shell" id="siteContent">
-<div class="topbar">
-<button id="back" aria-label="Go back" hidden>‹</button>
-<span>✦ &nbsp; A YEAR TO REMEMBER &nbsp; ✦</span>
-<button id="soundToggle" aria-label="Toggle music">♫</button>
-</div>
-<main>
-<section class="screen active" id="welcome">
-<div class="eyebrow">A little time capsule</div>
-<h1 class="headline">Moments I never<br>want to forget</h1>
-<p class="sub">A little collection of everything that made this year ours.</p>
-<div class="frame"><div class="photo"><div class="placeholder">Your favourite photo goes here ✦</div></div><div class="caption">The little things mean the most.</div></div>
-<div class="ornament">❧ ♥ ❧</div>
-<button class="cta" data-go="surprises">Begin our story&nbsp; →</button>
-<div class="tiny">MADE OF MOMENTS · 2026</div>
-</section>
-<section class="screen" id="surprises">
-<div class="eyebrow">A little something for you</div><h1 class="headline">Pick a surprise</h1>
-<p class="sub">Three little pieces of our year, waiting to be opened.</p>
-<div class="cards">
-<button class="choice" data-go="memories"><span class="ico">▣</span><b>Our memories</b><small>Little snapshots</small></button>
-<button class="choice" data-go="song"><span class="ico">♫</span><b>Our song</b><small>Press play</small></button>
-<button class="choice" data-go="letter"><span class="ico">✉</span><b>A letter</b><small>Words from me</small></button>
-</div><div class="ornament">♡</div><p class="tiny">CHOOSE ANY ONE · THERE'S NO WRONG WAY</p>
-</section>
-<section class="screen" id="memories">
-<div class="eyebrow">A collection of little moments</div><h1 class="headline">Our 2026</h1>
-<p class="sub" id="memoryCaption">The moments that became my favourites.</p>
-<div class="frame"><div class="photo" id="memoryPhoto"><div class="placeholder">Add your photo here ✦</div></div><div class="caption" id="photoCaption">One for the memory books.</div></div>
-<button class="secondary" id="nextPhoto">Next memory →</button><br>
-<button class="cta" data-go="wish">Continue to 2027 →</button><br>
-<button class="secondary" data-go="surprises">Back to surprises</button>
-</section>
-<section class="screen" id="song">
-<div class="eyebrow">A song that takes me back</div><h1 class="headline">Our 2026 recap</h1>
-<div class="vinyl-wrap"><div class="vinyl" id="vinyl"></div></div>
-<p class="sub" id="songLabel">Your song will live here. Add it whenever you're ready.</p>
-<button class="cta" id="playSong">▶ &nbsp; Play our song</button><br>
-<button class="cta" data-go="wish">Continue to 2027 →</button><br>
-<button class="secondary" data-go="surprises">Back to surprises</button>
-</section>
-<section class="screen" id="letter">
-<div class="eyebrow">A few words from my heart</div><h1 class="headline">Words I want to say</h1>
-<div class="letter"><div class="to">To my favourite person,</div>
-<div class="body" id="letterBody">There are so many little moments from this year that I wish I could keep in a jar. The laughs, the unexpected days, and all the memories still waiting to happen.
-
-I'll add my own words here soon. ♥</div><div class="sign">With love, always.</div></div>
-<button class="cta" data-go="wish">Continue to 2027 →</button><br>
-<button class="secondary" data-go="surprises">Back to surprises</button>
-</section>
-<section class="screen" id="wish">
-<div class="eyebrow">Here's to 2027</div><h1 class="headline">I made a wish</h1>
-<p class="sub">May the next chapter bring us more moments worth keeping.</p>
-<div class="heart">♡</div><p class="sub">More laughter. More memories. More little things.</p>
-<button class="cta" data-go="final">Make another memory&nbsp; →</button>
-</section>
-<section class="screen" id="final">
-<div class="eyebrow">The best is still ahead</div><h1 class="headline">Here's to 2027</h1>
-<p class="sub">Thank you for being part of my favourite moments.</p>
-<div class="vinyl-wrap"><div class="vinyl"></div></div><div class="ornament">♥</div>
-<button class="cta" data-go="welcome">Replay our little story</button>
-</section>
-</main>
-<div class="footer"><span id="progress">✦ &nbsp; 2026 → 2027 &nbsp; ✦</span></div>
-</div>
-<audio id="audio" preload="none"></audio>
-
-<!-- Supabase library must load before the application script below. -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-/* ---------- SUPABASE GOOGLE LOGIN ---------- */
 const SUPABASE_URL = 'https://ferstyjldmnlehseukmv.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_KlTDZnPG6gdNEe6BE2mTfg_r-D-3ald'; // publishable key supplied for this project
+
+// Use the original publishable key you supplied.
+const SUPABASE_KEY = 'sb_publishable_KlTDZnPG6gdNEe6BE2mTfg_r-D-F3ald';
+
 const allowedEmails = [
   'adityabhadange715@gmail.com',
   'tanushendkar36@gmail.com'
 ];
 
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
+);
+
 const gate = document.getElementById('loginGate');
 const loginMessage = document.getElementById('loginMessage');
 const loginButton = document.getElementById('googleLogin');
@@ -156,120 +35,296 @@ function lockSite(message = '') {
   siteContent.style.visibility = 'hidden';
   loginMessage.textContent = message;
 }
+
 function unlockSite() {
   gate.style.display = 'none';
   siteContent.style.visibility = 'visible';
+  loginMessage.textContent = '';
+  loginButton.disabled = false;
 }
+
+/* Check whether the signed-in Google account is authorised */
+
 async function checkAccess() {
   lockSite();
+
   const { data, error } = await supabaseClient.auth.getSession();
+
   if (error) {
-    lockSite('Unable to check login. Please refresh and try again.');
+    lockSite('Login verification failed. Please refresh and try again.');
     return;
   }
-  const email = data.session?.user?.email?.toLowerCase();
-  if (!email) {
+
+  const session = data.session;
+
+  if (!session || !session.user) {
     lockSite();
     return;
   }
+
+  const email = session.user.email?.toLowerCase();
+
   if (!allowedEmails.includes(email)) {
     await supabaseClient.auth.signOut();
-    lockSite('Sorry, this Google account is not authorised.');
+
+    lockSite(
+      'Sorry! This Google account is not authorised.'
+    );
+
     return;
   }
+
   unlockSite();
 }
+
+/* Google login button */
+
 loginButton.addEventListener('click', async () => {
+
   loginButton.disabled = true;
-  loginMessage.textContent = 'Opening Google login...';
+
+  loginMessage.textContent = 'Connecting to Google...';
+
+  const redirectURL =
+    window.location.origin + window.location.pathname;
+
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: 'google',
-    options: { redirectTo: window.location.href.split('#')[0] }
+
+    options: {
+      redirectTo: redirectURL
+    }
   });
+
   if (error) {
-    loginMessage.textContent = error.message;
+    loginMessage.textContent =
+      'Login error: ' + error.message;
+
     loginButton.disabled = false;
   }
+
 });
+
+/* Handle authentication changes */
+
 supabaseClient.auth.onAuthStateChange((event) => {
-  if (event === 'SIGNED_OUT') lockSite();
-  if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
-    // Avoid awaiting Supabase calls inside its auth callback.
-    setTimeout(checkAccess, 0);
+
+  if (event === 'SIGNED_OUT') {
+    lockSite();
   }
+
+  if (
+    event === 'SIGNED_IN' ||
+    event === 'TOKEN_REFRESHED' ||
+    event === 'USER_UPDATED'
+  ) {
+    // Run outside the Supabase auth callback.
+    setTimeout(() => {
+      checkAccess();
+    }, 0);
+  }
+
 });
+
+/* Verify existing login when the website opens */
+
 checkAccess();
 
-/* ---------- YOUR ORIGINAL WEBSITE INTERACTIONS ---------- */
+
+/* ==========================================
+   ORIGINAL WEBSITE INTERACTIONS
+========================================== */
+
 const memories = [
-  {src:'',caption:'One for the memory books.'},
-  {src:'',caption:'A day I wish I could replay.'},
-  {src:'',caption:'A little moment, a big memory.'}
+  {
+    src: '',
+    caption: 'One for the memory books.'
+  },
+  {
+    src: '',
+    caption: 'A day I wish I could replay.'
+  },
+  {
+    src: '',
+    caption: 'A little moment, a big memory.'
+  }
 ];
-const screens=['welcome','surprises','memories','song','letter','wish','final'];
-let current='welcome', photoIndex=0;
-const $=id=>document.getElementById(id);
+
+const screens = [
+  'welcome',
+  'surprises',
+  'memories',
+  'song',
+  'letter',
+  'wish',
+  'final'
+];
+
+let current = 'welcome';
+let photoIndex = 0;
+
+const $ = id => document.getElementById(id);
+
+
+/* Screen navigation */
 
 function show(id) {
+
   if (!$(id)) return;
-  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
-  current=id;
-  $('back').hidden=id==='welcome'||id==='surprises';
-  $('progress').textContent=(screens.indexOf(id)+1)+' / '+screens.length+'   ✦   2026 → 2027';
+
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.toggle('active', screen.id === id);
+  });
+
+  current = id;
+
+  $('back').hidden =
+    id === 'welcome' || id === 'surprises';
+
+  $('progress').textContent =
+    (screens.indexOf(id) + 1) +
+    ' / ' +
+    screens.length +
+    '   ✦   2026 → 2027';
+
 }
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
-$('back').addEventListener('click',()=>{
-  if(current==='final') show('wish');
-  else if(current==='wish') show('surprises');
-  else show('surprises');
+
+
+/* Navigation buttons */
+
+document.querySelectorAll('[data-go]').forEach(button => {
+
+  button.addEventListener('click', () => {
+    show(button.dataset.go);
+  });
+
 });
+
+
+/* Back button */
+
+$('back').addEventListener('click', () => {
+
+  if (current === 'final') {
+    show('wish');
+  } else if (current === 'wish') {
+    show('surprises');
+  } else {
+    show('surprises');
+  }
+
+});
+
+
+/* Memories */
+
 function renderMemory() {
-  const item=memories[photoIndex];
-  $('memoryPhoto').innerHTML=item.src
-    ? `<img src="${item.src}" alt="Memory ${photoIndex+1}">`
+
+  const item = memories[photoIndex];
+
+  $('memoryPhoto').innerHTML = item.src
+    ? `<img src="${item.src}" alt="Memory ${photoIndex + 1}">`
     : '<div class="placeholder">Add your photo here ✦</div>';
-  $('photoCaption').textContent=item.caption;
-  $('memoryCaption').textContent=`Memory ${photoIndex+1} of ${memories.length} · A little piece of our year.`;
+
+  $('photoCaption').textContent = item.caption;
+
+  $('memoryCaption').textContent =
+    `Memory ${photoIndex + 1} of ${memories.length} · A little piece of our year.`;
+
 }
-$('nextPhoto').addEventListener('click',()=>{
-  photoIndex=(photoIndex+1)%memories.length;
+
+
+/* Next memory */
+
+$('nextPhoto').addEventListener('click', () => {
+
+  photoIndex =
+    (photoIndex + 1) % memories.length;
+
   renderMemory();
+
 });
-let playing=false;
-$('playSong').addEventListener('click',async()=>{
-  const audio=$('audio');
-  if(!audio.getAttribute('src')) {
-    $('songLabel').textContent='Add your song file to the project and set its path in the audio src attribute.';
-    return;
-  }
-  try {
-    if(playing) {
-      audio.pause(); playing=false;
-      $('playSong').textContent='▶  Play our song';
-      $('vinyl').classList.remove('playing');
-    } else {
-      await audio.play(); playing=true;
-      $('playSong').textContent='Ⅱ  Pause our song';
-      $('vinyl').classList.add('playing');
-    }
-  } catch(e) {
-    $('songLabel').textContent='The audio could not play. Check the audio file path.';
-  }
-});
-$('audio').addEventListener('ended',()=>{
-  playing=false;
-  $('playSong').textContent='▶  Play our song';
+
+
+/* Music player */
+
+let playing = false;
+
+const audio = $('audio');
+
+function stopMusic() {
+
+  audio.pause();
+
+  playing = false;
+
+  $('playSong').textContent = '▶  Play our song';
+
   $('vinyl').classList.remove('playing');
-});
-$('soundToggle').addEventListener('click',()=>{
-  if(!playing) $('playSong').click();
-  else {
-    $('audio').pause(); playing=false;
-    $('vinyl').classList.remove('playing');
-    $('playSong').textContent='▶  Play our song';
+
+}
+
+
+/* Play / pause */
+
+$('playSong').addEventListener('click', async () => {
+
+  if (!audio.getAttribute('src')) {
+
+    $('songLabel').textContent =
+      'Add your song file to the project and set its path in the audio src attribute.';
+
+    return;
+
   }
+
+  try {
+
+    if (playing) {
+
+      stopMusic();
+
+    } else {
+
+      await audio.play();
+
+      playing = true;
+
+      $('playSong').textContent = 'Ⅱ  Pause our song';
+
+      $('vinyl').classList.add('playing');
+
+    }
+
+  } catch (error) {
+
+    $('songLabel').textContent =
+      'Unable to play the song. Please check your audio file path.';
+
+  }
+
 });
+
+
+/* Stop music when the song finishes */
+
+audio.addEventListener('ended', stopMusic);
+
+
+/* Top music button */
+
+$('soundToggle').addEventListener('click', () => {
+
+  if (playing) {
+    stopMusic();
+  } else {
+    $('playSong').click();
+  }
+
+});
+
+
+/* Initialise memories */
+
 renderMemory();
-</script>
-</body>
-</html>
+
