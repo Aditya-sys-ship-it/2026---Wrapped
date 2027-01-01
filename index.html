@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#210d17">
 <title>Our 2026 Wrapped ❤️</title>
 
 <style>
@@ -91,7 +92,6 @@ button:active {
   transform: scale(0.97);
 }
 
-/* PHOTO DISPLAY - PRESERVES ORIGINAL IMAGE PROPORTIONS */
 .photo,
 .memory-photo {
   display: block;
@@ -140,6 +140,21 @@ button:active {
   line-height: 1.8;
   color: #ffe7ed;
   white-space: pre-line;
+  font-size: 1rem;
+}
+
+.secret-card {
+  background: linear-gradient(145deg, #542137, #351321);
+  border: 1px solid #e3a0b5;
+  padding: 28px 23px;
+  border-radius: 20px;
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  line-height: 1.9;
+  color: #ffe7ed;
+  font-size: 1.08rem;
+  box-shadow: 0 12px 40px #0005;
 }
 
 .choice {
@@ -160,6 +175,17 @@ button:active {
   color: #c68a9d;
 }
 
+.heart {
+  font-size: 4rem;
+  margin: 20px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
 @media(max-height: 700px) {
   .screen {
     padding-top: 22px;
@@ -169,6 +195,14 @@ button:active {
   .photo,
   .memory-photo {
     max-height: 48vh;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 </style>
@@ -250,6 +284,7 @@ button:active {
   <audio
     id="songPlayer"
     controls
+    preload="none"
     style="width:min(90%,350px); margin:20px; display:none;"
   ></audio>
 
@@ -258,22 +293,34 @@ button:active {
 </section>
 
 
-<!-- SCREEN 5: LETTER -->
+<!-- SCREEN 5: PERSONAL LETTER -->
 <section class="screen" id="letter">
   <div class="eyebrow">A few words from my heart</div>
-  <h2>For you 💌</h2>
+  <h2>Hey tanuu (dumboo) ❤️</h2>
 
-  <div class="letter-card">
-Hey you,
+  <div class="letter-card">Hey tanuu(dumboo)❤️
 
-Every little moment has found a place in my heart. The laughs, the random conversations, the memories, and even the ordinary days became special because they were shared with you.
+I don't think you realise how much you mean to me. You've become someone so important in my life, someone who holds a place in my heart that words can never fully explain. You're more than just a person to me; you're my comfort, my happiness and one of the most precious parts of my life.
 
-Thank you for being part of my 2026.
+When I look back at 2026, some of my favourite memories aren't even about doing something extraordinary. They're about the little moments we shared.
 
-Here's to more memories, more laughter, and more little moments together.
+Watching sunsets together at Marine Drive, our Diwali shopping trips in Dadar, spending time together, laughing over random things and all those ordinary moments that somehow became unforgettable.
 
-With love ❤️
-  </div>
+If there's one thing this year taught me, it's that happiness doesn't always need a big occasion. Sometimes, it's simply having you beside me.
+
+And for 2027, I have just one wish for us.
+
+Let's leave the pain, old guilt, regrets and everything that hurt us in the past where they belong. We cannot change what happened, but we don't have to let it decide how we live tomorrow.
+
+Let's stop carrying yesterday into every new day. Let's be present, enjoy the little things, laugh without overthinking, make spontaneous plans, explore new places, watch more sunsets and create memories we'll smile about years from now.
+
+I don't expect every day to be perfect. I just hope we keep choosing happiness, peace and the beautiful little moments life gives us.
+
+Here's to us, to healing, to new beginnings and to a beautiful 2027.
+
+No more living in the past. Let's live the moments we're lucky enough to have. ❤️
+
+With all my love.</div>
 
   <button class="secondary" data-go="song">Back</button>
   <button data-go="wish">One last thing…</button>
@@ -291,17 +338,40 @@ With love ❤️
     and countless moments worth keeping.
   </p>
 
-  <div style="font-size:3.5rem; margin:20px;">🥂</div>
+  <div class="heart">❤️</div>
 
   <p>Whatever the year brings, let's make it beautiful.</p>
 
-  <button data-go="final">One more surprise ❤️</button>
+  <button data-go="secret">There's one more thing… ❤️</button>
 </section>
 
 
-<!-- SCREEN 7: FINAL -->
+<!-- SCREEN 7: SECRET MESSAGE -->
+<section class="screen" id="secret">
+  <div class="eyebrow">Just between us ❤️</div>
+  <h2>A little secret message</h2>
+
+  <div class="secret-card">
+    If I could choose one thing to carry into every new year, it would be all the little moments with you.
+
+    <br><br>
+
+    Here's to many more sunsets, random adventures, silly laughs and memories that belong only to us.
+
+    <br><br>
+
+    You mean more to me than you know. ❤️
+  </div>
+
+  <div class="heart">💗</div>
+
+  <button data-go="final">One last surprise ❤️</button>
+</section>
+
+
+<!-- SCREEN 8: FINAL -->
 <section class="screen" id="final">
-  <div class="eyebrow">The end of this little recap</div>
+  <div class="eyebrow">The best is still ahead</div>
   <h1>To us. ❤️</h1>
 
   <p>
@@ -309,7 +379,7 @@ With love ❤️
     Here's to making even more.
   </p>
 
-  <div style="font-size:4rem; margin:25px;">❤️</div>
+  <div class="heart">❤️</div>
 
   <h2>Happy New Year!</h2>
   <p>Thank you for being part of my story.</p>
@@ -406,7 +476,6 @@ renderMemory();
 
 
 // SONG
-// Add your uploaded song URL between the quotes when you're ready.
 const SONG_URL = "https://res.cloudinary.com/ibkbgqsc/video/upload/v1798794032/VN20270101_130442.mp3";
 
 if (SONG_URL.trim() !== "") {
