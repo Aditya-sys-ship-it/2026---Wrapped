@@ -1,545 +1,382 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#19070d">
-<meta name="description" content="A little collection of moments from 2026.">
-<meta name="robots" content="noindex,nofollow">
-<title>Our 2026 Wrapped</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our 2026 Wrapped ❤️</title>
 
 <style>
-:root {
-  --wine:#6f0927;
-  --wine2:#a20d3d;
-  --rose:#ef9aad;
-  --cream:#fff0e5;
-  --gold:#e9c5a6;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-* { box-sizing:border-box }
-html,body {
-  margin:0;
-  min-height:100%;
-  background:#13070c;
-  color:var(--cream);
-  font-family:Georgia,'Times New Roman',serif;
-}
+
 body {
-  min-height:100svh;
-  display:grid;
-  place-items:center;
-  padding:16px;
-  overflow-x:hidden;
-  background:radial-gradient(ellipse at 50% 44%,#501020 0,#260b14 40%,#10060b 78%);
+  font-family: Georgia, serif;
+  background: #210d17;
+  color: #fff0f2;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
-button { font:inherit;cursor:pointer }
-button:focus-visible { outline:2px solid #ffe0e8;outline-offset:4px }
 
-.shell {
-  position:relative;
-  width:min(100%,420px);
-  min-height:min(850px,calc(100svh - 32px));
-  border:1px solid #9a3b55;
-  border-radius:30px;
-  overflow:hidden;
-  background:radial-gradient(ellipse at 50% 20%,#a71943 0,#70102c 36%,#3a0b1b 74%,#260812 100%);
-  box-shadow:0 0 0 5px #17070d,0 0 65px #a0143c55,inset 0 0 45px #f38ba022;
-  display:flex;
-  flex-direction:column;
-}
-.shell:before,.shell:after {
-  content:'✦';
-  position:absolute;
-  color:#f8bdca88;
-  font-size:13px;
-  animation:twinkle 3s ease-in-out infinite;
-  pointer-events:none;
-}
-.shell:before { top:8%;left:12% }
-.shell:after { right:10%;top:20%;animation-delay:1.3s }
-
-.topbar {
-  height:44px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 18px;
-  color:#f9dbe2aa;
-  font:11px Arial,sans-serif;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-}
-.topbar button {
-  border:0;
-  background:transparent;
-  color:#ffe5eb;
-  font-size:21px;
-  width:30px;
-}
-main {
-  flex:1;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:18px 22px 26px;
-  position:relative;
-}
 .screen {
-  width:100%;
-  display:none;
-  text-align:center;
-  animation:appear .55s ease both;
+  display: none;
+  min-height: 100vh;
+  padding: 35px 22px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: radial-gradient(circle at top, #713044, #210d17 70%);
 }
-.screen.active { display:block }
+
+.screen.active {
+  display: flex;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 9vw, 3.8rem);
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 7vw, 2.7rem);
+  margin-bottom: 18px;
+}
+
+p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 500px;
+  margin: 10px auto;
+  color: #f5dce2;
+}
 
 .eyebrow {
-  font:10px Arial,sans-serif;
-  letter-spacing:.28em;
-  text-transform:uppercase;
-  color:#f5c0ce;
-  margin-bottom:15px;
+  color: #f0a9bb;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  margin-bottom: 20px;
 }
-.headline {
-  font-size:clamp(31px,9vw,43px);
-  line-height:1.07;
-  font-weight:normal;
-  margin:0 auto 13px;
-  text-shadow:0 2px 18px #f2a4ba44;
-  max-width:320px;
-}
-.sub {
-  font-size:14px;
-  font-style:italic;
-  color:#f4cbd4;
-  line-height:1.55;
-  margin:0 auto 25px;
-  max-width:270px;
-}
-.ornament { font-size:22px;color:#f7b9c8;margin:14px 0 }
-.cta,.secondary {
-  border:1px solid #f4b7c7aa;
-  border-radius:30px;
-  padding:12px 22px;
-  color:#fff2f4;
-  background:linear-gradient(110deg,#a70d3c,#d32b59 55%,#8a1035);
-  box-shadow:0 8px 25px #17040d55,inset 0 1px #ffffff30;
-  letter-spacing:.04em;
-  font-size:13px;
-  min-width:170px;
-}
-.secondary { background:#4a1024aa;margin-top:10px;min-width:130px }
-.tiny { font:10px Arial,sans-serif;color:#f3bdca99;margin-top:18px;letter-spacing:.08em }
 
-.cards {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
-  margin:28px 0 15px;
+button {
+  border: 1px solid #f3b4c4;
+  background: #9b405c;
+  color: white;
+  border-radius: 30px;
+  padding: 13px 25px;
+  margin: 9px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+  font-family: inherit;
 }
-.choice {
-  border:1px solid #f4bac766;
-  background:#3d0a1d66;
-  border-radius:15px;
-  padding:14px 5px 12px;
-  color:#ffe8ed;
-  min-height:108px;
-  box-shadow:inset 0 0 20px #f4a6bc0a;
-  transition:.2s;
-}
-.choice:active { transform:scale(.96) }
-.choice .ico { display:block;font-size:27px;margin-bottom:9px }
-.choice b { display:block;font-size:12px;font-weight:normal }
-.choice small { display:block;font:9px Arial,sans-serif;color:#eab7c4;margin-top:5px }
 
-.frame {
-  margin:18px auto 20px;
-  width:min(250px,82%);
-  padding:10px 10px 23px;
-  background:#f4e4d8;
-  transform:rotate(-2deg);
-  box-shadow:0 15px 30px #15040b88;
-  color:#4b1825;
+button:hover {
+  background: #c15b7a;
+  transform: translateY(-2px);
 }
+
+button.secondary {
+  background: transparent;
+  border-color: #c98298;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
 .photo {
-  height:245px;
-  background:linear-gradient(145deg,#5a1b30,#b85a70);
-  display:grid;
-  place-items:center;
-  color:#f9dce2;
-  font:12px Arial,sans-serif;
-  position:relative;
-  overflow:hidden;
+  width: min(85vw, 340px);
+  height: 390px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 2px solid #c98298;
+  box-shadow: 0 12px 40px #0008;
+  margin: 18px 0;
 }
-.photo img { width:100%;height:100%;object-fit:cover }
-.photo .placeholder { padding:20px;line-height:1.6 }
-.caption { font-size:15px;margin-top:12px;font-style:italic }
 
-.letter {
-  background:#f5e8d7;
-  color:#5c2530;
-  padding:24px 19px;
-  text-align:left;
-  max-width:300px;
-  margin:20px auto 18px;
-  box-shadow:0 15px 30px #15040b88;
-  transform:rotate(1deg);
-  font-size:15px;
-  line-height:1.65;
-  min-height:235px;
+.memory-photo {
+  width: min(85vw, 350px);
+  height: 420px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 2px solid #c98298;
+  box-shadow: 0 12px 40px #0008;
+  margin: 18px 0;
 }
-.letter .to { font-style:italic;font-size:19px;margin-bottom:12px }
-.letter .body { white-space:pre-wrap }
-.letter .sign { text-align:right;margin-top:17px;font-style:italic }
 
-.vinyl-wrap { height:245px;display:grid;place-items:center;margin:12px auto }
-.vinyl {
-  width:218px;
-  height:218px;
-  border-radius:50%;
-  background:repeating-radial-gradient(circle,#100d12 0 3px,#29252b 4px 5px,#100d12 6px 8px);
-  box-shadow:0 15px 35px #13040a99;
-  position:relative;
-  animation:spin 8s linear infinite paused;
+.dots {
+  display: flex;
+  gap: 9px;
+  margin: 15px;
 }
-.vinyl.playing { animation-play-state:running }
-.vinyl:before {
-  content:'';
-  position:absolute;
-  inset:36%;
-  border-radius:50%;
-  background:#f1d9c9;
-  border:5px solid #d1a9a0;
-  box-shadow:0 0 0 3px #25131a;
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #805063;
+  border-radius: 50%;
 }
-.vinyl:after {
-  content:'OUR\A 2026\A RECAP';
-  white-space:pre;
-  position:absolute;
-  inset:0;
-  display:grid;
-  place-content:center;
-  text-align:center;
-  color:#70243a;
-  font:10px Arial,sans-serif;
-  letter-spacing:.13em;
-  line-height:1.4;
+
+.dot.active {
+  background: #ffd3df;
+  transform: scale(1.3);
 }
-.heart {
-  font-size:82px;
-  line-height:1.3;
-  color:#ffb5c6;
-  text-shadow:0 0 18px #ff7c9f,0 0 40px #fa477b;
-  animation:heartbeat 1.5s ease-in-out infinite;
+
+.letter-card {
+  background: #4b2031;
+  border: 1px solid #bd7189;
+  padding: 25px;
+  border-radius: 18px;
+  max-width: 500px;
+  width: 100%;
+  text-align: left;
+  line-height: 1.8;
+  color: #ffe7ed;
+  white-space: pre-line;
 }
+
+.choice {
+  width: min(100%, 350px);
+  display: block;
+  margin: 12px auto;
+}
+
+.small {
+  font-size: 0.85rem;
+  color: #d6a6b5;
+  margin-top: 20px;
+}
+
 .footer {
-  height:34px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:#f3c0ce77;
-  font:9px Arial,sans-serif;
-  letter-spacing:.2em;
-}
-.dots { display:flex;justify-content:center;gap:6px;margin-top:14px }
-.dots i { width:5px;height:5px;border-radius:50%;background:#f8c6d2aa }
-.dots i.on { background:#fff4f6;box-shadow:0 0 8px white }
-
-@keyframes appear {
-  from { opacity:0;transform:translateY(12px) }
-  to { opacity:1;transform:translateY(0) }
-}
-@keyframes spin { to { transform:rotate(360deg) } }
-@keyframes heartbeat {
-  0%,100% { transform:scale(1) }
-  50% { transform:scale(1.12) }
-}
-@keyframes twinkle {
-  0%,100% { opacity:.25;transform:scale(.8) }
-  50% { opacity:1;transform:scale(1.25) }
-}
-@media(max-height:700px) {
-  .shell { min-height:calc(100svh - 16px) }
-  body { padding:8px }
-  .headline { font-size:32px }
-  .frame { margin:10px auto }
-  .photo { height:180px }
-  .vinyl-wrap { height:195px }
-  .vinyl { width:180px;height:180px }
-  .letter { min-height:190px;padding:16px }
-}
-@media(prefers-reduced-motion:reduce) {
-  *,*:before,*:after {
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    scroll-behavior:auto!important;
-  }
+  margin-top: 24px;
+  font-size: 0.8rem;
+  color: #c68a9d;
 }
 </style>
 </head>
 
 <body>
-<div class="shell">
 
-<div class="topbar">
-<button id="back" aria-label="Go back" hidden>‹</button>
-<span>✦ &nbsp; A YEAR TO REMEMBER &nbsp; ✦</span>
-<button id="soundToggle" aria-label="Toggle music">♫</button>
-</div>
-
-<main>
-
+<!-- SCREEN 1: WELCOME -->
 <section class="screen active" id="welcome">
-<div class="eyebrow">A little time capsule</div>
-<h1 class="headline">Moments I never<br>want to forget</h1>
-<p class="sub">A little collection of everything that made this year ours.</p>
-<div class="frame">
-<div class="photo">
-<img
-src="https://res.cloudinary.com/ibkbgqsc/image/upload/v1798782648/Screenshot_20270101_111810_Gallery.jpg"
-alt="Welcome memory"
-loading="eager"
-fetchpriority="high">
-</div>
-<div class="caption">The little things mean the most.</div>
-</div>
-<div class="ornament">❧ ♥ ❧</div>
-<button class="cta" data-go="surprises">Begin our story&nbsp; →</button>
-<div class="tiny">MADE OF MOMENTS · 2026</div>
+  <div class="eyebrow">A little something for us</div>
+  <h1>Our 2026<br>Wrapped ❤️</h1>
+
+  <p>One year. So many moments. A thousand little reasons to remember.</p>
+
+  <img
+    class="photo"
+    src="https://res.cloudinary.com/ibkbgqsc/image/upload/v1798786135/Screenshot_20270101_111810_Gallery.jpg"
+    alt="Our welcome memory"
+  >
+
+  <p>Ready to look back at our little world?</p>
+  <button data-go="surprises">Let's begin ♥</button>
+  <div class="footer">Made with love</div>
 </section>
 
+
+<!-- SCREEN 2: SURPRISES -->
 <section class="screen" id="surprises">
-<div class="eyebrow">A little something for you</div>
-<h1 class="headline">Pick a surprise</h1>
-<p class="sub">Three little pieces of our year, waiting to be opened.</p>
-<div class="cards">
-<button class="choice" data-go="memories"><span class="ico">▣</span><b>Our memories</b><small>Little snapshots</small></button>
-<button class="choice" data-go="song"><span class="ico">♫</span><b>Our song</b><small>Press play</small></button>
-<button class="choice" data-go="letter"><span class="ico">✉</span><b>A letter</b><small>Words from me</small></button>
-</div>
-<div class="ornament">♡</div>
-<p class="tiny">CHOOSE ANY ONE · THERE'S NO WRONG WAY</p>
+  <div class="eyebrow">A year in little pieces</div>
+  <h2>Three little things<br>for you ✨</h2>
+
+  <p>Some memories, a song, and a few words from my heart.</p>
+
+  <button class="choice" data-go="memories">📸 Our memories</button>
+  <button class="choice" data-go="song">🎵 Our song</button>
+  <button class="choice" data-go="letter">💌 A letter for you</button>
+
+  <button class="secondary" data-go="wish">Continue</button>
 </section>
 
+
+<!-- SCREEN 3: MEMORIES -->
 <section class="screen" id="memories">
-<div class="eyebrow">A collection of little moments</div>
-<h1 class="headline">Our 2026</h1>
-<p class="sub" id="memoryCaption">The moments that became my favourites.</p>
-<div class="frame">
-<div class="photo" id="memoryPhoto">
-<div class="placeholder">Your first photo goes here ✦</div>
-</div>
-<div class="caption" id="photoCaption">One for the memory books.</div>
-</div>
-<button class="secondary" id="prevPhoto">← Previous</button>
-<button class="secondary" id="nextPhoto">Next →</button>
-<div class="dots" id="photoDots"></div>
-<br>
-<button class="cta" data-go="wish">Continue to 2027 →</button><br>
-<button class="secondary" data-go="surprises">Back to surprises</button>
+  <div class="eyebrow">Little moments, forever memories</div>
+  <h2>Our memories 📸</h2>
+
+  <img class="memory-photo" id="memoryImage" src="" alt="Memory photo">
+
+  <p id="memoryCaption"></p>
+
+  <div class="dots" id="memoryDots"></div>
+
+  <div>
+    <button class="secondary" id="prevMemory">← Previous</button>
+    <button id="nextMemory">Next →</button>
+  </div>
+
+  <button class="secondary" data-go="surprises">Back</button>
+  <button data-go="song">Next surprise ♥</button>
 </section>
 
+
+<!-- SCREEN 4: SONG -->
 <section class="screen" id="song">
-<div class="eyebrow">A song that takes me back</div>
-<h1 class="headline">Our 2026 recap</h1>
-<div class="vinyl-wrap"><div class="vinyl" id="vinyl"></div></div>
-<p class="sub" id="songLabel">Your song will live here. Add it whenever you're ready.</p>
-<button class="cta" id="playSong">▶ &nbsp; Play our song</button><br>
-<button class="cta" data-go="wish">Continue to 2027 →</button><br>
-<button class="secondary" data-go="surprises">Back to surprises</button>
+  <div class="eyebrow">A song that reminds me of us</div>
+  <h2>Our little soundtrack 🎵</h2>
+
+  <p>Some songs just hold memories in a way words can't.</p>
+
+  <div style="font-size:4rem; margin:20px;">🎧</div>
+
+  <p id="songMessage">This space is waiting for our song.</p>
+
+  <audio id="songPlayer" controls style="width: min(90%, 350px); margin:20px; display:none;"></audio>
+
+  <button class="secondary" data-go="memories">Back</button>
+  <button data-go="letter">Read your letter 💌</button>
 </section>
 
+
+<!-- SCREEN 5: LETTER -->
 <section class="screen" id="letter">
-<div class="eyebrow">A few words from my heart</div>
-<h1 class="headline">Words I want to say</h1>
-<div class="letter">
-<div class="to">To my favourite person,</div>
-<div class="body" id="letterBody">There are so many little moments from this year that I wish I could keep in a jar. The laughs, the unexpected days, and all the memories still waiting to happen.
+  <div class="eyebrow">A few words from my heart</div>
+  <h2>For you 💌</h2>
 
-I'll add my own words here soon. ♥</div>
-<div class="sign">With love, always.</div>
-</div>
-<button class="cta" data-go="wish">Continue to 2027 →</button><br>
-<button class="secondary" data-go="surprises">Back to surprises</button>
+  <div class="letter-card">
+    Hey you,
+
+    Every little moment has found a place in my heart. The laughs, the random conversations, the memories, and even the ordinary days became special because they were shared with you.
+
+    Thank you for being part of my 2026.
+
+    Here's to more memories, more laughter, and more little moments together.
+
+    With love ❤️
+  </div>
+
+  <button class="secondary" data-go="song">Back</button>
+  <button data-go="wish">One last thing…</button>
 </section>
 
+
+<!-- SCREEN 6: WISH -->
 <section class="screen" id="wish">
-<div class="eyebrow">Here's to 2027</div>
-<h1 class="headline">I made a wish</h1>
-<p class="sub">May the next chapter bring us more moments worth keeping.</p>
-<div class="heart">♡</div>
-<p class="sub">More laughter. More memories. More little things.</p>
-<button class="cta" data-go="final">Make another memory&nbsp; →</button>
+  <div class="eyebrow">A new chapter</div>
+  <h2>Here's to 2027 ✨</h2>
+
+  <p>
+    I hope this year brings us more reasons to smile,
+    more places to go, more memories to make,
+    and countless moments worth keeping.
+  </p>
+
+  <div style="font-size:3.5rem; margin:20px;">🥂</div>
+
+  <p>Whatever the year brings, let's make it beautiful.</p>
+
+  <button data-go="final">One more surprise ❤️</button>
 </section>
 
+
+<!-- SCREEN 7: FINAL -->
 <section class="screen" id="final">
-<div class="eyebrow">The best is still ahead</div>
-<h1 class="headline">Here's to 2027</h1>
-<p class="sub">Thank you for being part of my favourite moments.</p>
-<div class="vinyl-wrap"><div class="vinyl"></div></div>
-<div class="ornament">♥</div>
-<button class="cta" data-go="welcome">Replay our little story</button>
+  <div class="eyebrow">The end of this little recap</div>
+  <h1>To us. ❤️</h1>
+
+  <p>
+    2026 gave us memories worth keeping.
+    Here's to making even more.
+  </p>
+
+  <div style="font-size:4rem; margin:25px;">❤️</div>
+
+  <h2>Happy New Year!</h2>
+  <p>Thank you for being part of my story.</p>
+
+  <button data-go="welcome">Watch it again ↻</button>
+  <div class="footer">Our 2026 Wrapped</div>
 </section>
 
-</main>
-
-<div class="footer">
-<span id="progress">✦ &nbsp; 2026 → 2027 &nbsp; ✦</span>
-</div>
-</div>
-
-<audio id="audio" preload="none"></audio>
 
 <script>
-// ============================================
-// PERSONAL CONTENT SETTINGS
-// ============================================
-// Your six Cloudinary photos are connected below.
-// The first is the welcome photo.
-// The other five are the memory slideshow.
-// Cloudinary URLs are public to anyone who has them.
-// ============================================
-
-const memories = [
- {
-  src:'https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778228/Snapchat-1362507004.jpg',
-  caption:'One for the memory books.'
- },
- {
-  src:'https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778227/Snapchat-1642777979.jpg',
-  caption:'A day I wish I could replay.'
- },
- {
-  src:'https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778230/Snapchat-442687476.jpg',
-  caption:'A little moment, a big memory.'
- },
- {
-  src:'https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778229/Snapchat-1286306908.jpg',
-  caption:'Another beautiful memory.'
- },
- {
-  src:'https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778228/IMG_20260912_001923_093.jpg',
-  caption:'One more moment to remember.'
- }
-];
-
-// Add the audio URL here when ready.
-const SONG_URL = '';
-
-// Screen navigation
-const screens = [
- 'welcome','surprises','memories',
- 'song','letter','wish','final'
-];
-
-let current = 'welcome';
-let photoIndex = 0;
-let playing = false;
-
-const $ = id => document.getElementById(id);
+const screens = document.querySelectorAll(".screen");
 
 function show(id) {
- if (!$(id)) return;
+  screens.forEach(screen => screen.classList.remove("active"));
 
- document.querySelectorAll('.screen').forEach(s => {
-  s.classList.toggle('active',s.id === id);
- });
-
- current = id;
- $('back').hidden = id === 'welcome' || id === 'surprises';
-
- $('progress').textContent =
-  (screens.indexOf(id)+1) + ' / ' + screens.length +
-  '   ✦   2026 → 2027';
-
- window.scrollTo({top:0,behavior:'smooth'});
-}
-
-document.querySelectorAll('[data-go]').forEach(button => {
- button.addEventListener('click',() => show(button.dataset.go));
-});
-
-$('back').addEventListener('click',() => {
- const previous = {
-  memories:'surprises',
-  song:'surprises',
-  letter:'surprises',
-  wish:'surprises',
-  final:'wish'
- };
- show(previous[current] || 'surprises');
-});
-
-// Five-photo slideshow
-function renderMemory() {
- const item = memories[photoIndex];
-
- $('memoryPhoto').innerHTML = item.src
-  ? `<img src="${item.src}" alt="Memory ${photoIndex+1}" loading="lazy">`
-  : '<div class="placeholder">Add your photo here ✦</div>';
-
- $('photoCaption').textContent = item.caption;
- $('memoryCaption').textContent =
-  `Memory ${photoIndex+1} of ${memories.length} · A little piece of our year.`;
-
- $('photoDots').innerHTML = memories.map((_,i) =>
-  `<i class="${i===photoIndex?'on':''}"></i>`
- ).join('');
-}
-
-$('nextPhoto').addEventListener('click',() => {
- photoIndex = (photoIndex+1) % memories.length;
- renderMemory();
-});
-
-$('prevPhoto').addEventListener('click',() => {
- photoIndex = (photoIndex-1+memories.length) % memories.length;
- renderMemory();
-});
-
-// Music player
-$('audio').src = SONG_URL;
-
-$('playSong').addEventListener('click',async() => {
- const audio = $('audio');
-
- if (!SONG_URL) {
-  $('songLabel').textContent =
-   'Your song will be added here when you are ready.';
-  return;
- }
-
- try {
-  if (playing) {
-   audio.pause();
-   playing = false;
-  } else {
-   await audio.play();
-   playing = true;
+  const target = document.getElementById(id);
+  if (target) {
+    target.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
+}
 
-  $('playSong').textContent =
-   playing ? 'Ⅱ  Pause our song' : '▶  Play our song';
-
-  $('vinyl').classList.toggle('playing',playing);
-
- } catch(error) {
-  $('songLabel').textContent =
-   'Unable to play the song. Please check the audio file.';
- }
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => {
+    show(button.dataset.go);
+  });
 });
 
-$('audio').addEventListener('ended',() => {
- playing = false;
- $('vinyl').classList.remove('playing');
- $('playSong').textContent = '▶  Play our song';
+
+// MEMORY SLIDESHOW
+const memories = [
+  {
+    image: "https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778228/Snapchat-1362507004.jpg",
+    caption: "One for the memory books."
+  },
+  {
+    image: "https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778227/Snapchat-1642777979.jpg",
+    caption: "A day I wish I could replay."
+  },
+  {
+    image: "https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778230/Snapchat-442687476.jpg",
+    caption: "A little moment, a big memory."
+  },
+  {
+    image: "https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778229/Snapchat-1286306908.jpg",
+    caption: "Another beautiful memory."
+  },
+  {
+    image: "https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778228/IMG_20260912_001923_093.jpg",
+    caption: "One more moment to remember."
+  }
+];
+
+let currentMemory = 0;
+
+function renderMemory() {
+  const memory = memories[currentMemory];
+
+  document.getElementById("memoryImage").src = memory.image;
+  document.getElementById("memoryCaption").textContent = memory.caption;
+
+  document.getElementById("memoryDots").innerHTML = memories.map((_, index) =>
+    `<span class="dot ${index === currentMemory ? "active" : ""}"></span>`
+  ).join("");
+}
+
+document.getElementById("nextMemory").addEventListener("click", () => {
+  currentMemory = (currentMemory + 1) % memories.length;
+  renderMemory();
 });
 
-$('soundToggle').addEventListener('click',() => {
- $('playSong').click();
+document.getElementById("prevMemory").addEventListener("click", () => {
+  currentMemory = (currentMemory - 1 + memories.length) % memories.length;
+  renderMemory();
 });
 
 renderMemory();
+
+
+// SONG
+// Add your uploaded song URL between the quotes when you're ready.
+const SONG_URL = "";
+
+if (SONG_URL.trim() !== "") {
+  const player = document.getElementById("songPlayer");
+  player.src = SONG_URL;
+  player.style.display = "block";
+  document.getElementById("songMessage").textContent = "Press play and enjoy our song ❤️";
+}
 </script>
+
 </body>
 </html>
