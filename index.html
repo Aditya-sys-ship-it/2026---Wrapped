@@ -294,7 +294,13 @@ main {
 <h1 class="headline">Moments I never<br>want to forget</h1>
 <p class="sub">A little collection of everything that made this year ours.</p>
 <div class="frame">
-<div class="photo"><div class="placeholder">Your favourite photo goes here ✦</div></div>
+<div class="photo">
+<img
+src="https://res.cloudinary.com/ibkbgqsc/image/upload/v1798782648/Screenshot_20270101_111810_Gallery.jpg"
+alt="Welcome memory"
+loading="eager"
+fetchpriority="high">
+</div>
 <div class="caption">The little things mean the most.</div>
 </div>
 <div class="ornament">❧ ♥ ❧</div>
@@ -388,17 +394,33 @@ I'll add my own words here soon. ♥</div>
 // ============================================
 // PERSONAL CONTENT SETTINGS
 // ============================================
-// Paste your Cloudinary image URLs into src.
-// Cloudinary URLs are not private: anyone with
-// access to the URL can view the image.
+// Your six Cloudinary photos are connected below.
+// The first is the welcome photo.
+// The other five are the memory slideshow.
+// Cloudinary URLs are public to anyone who has them.
 // ============================================
 
 const memories = [
- {src:'',caption:'One for the memory books.'},
- {src:'',caption:'A day I wish I could replay.'},
- {src:'',caption:'A little moment, a big memory.'},
- {src:'',caption:'Another beautiful memory.'},
- {src:'',caption:'One more moment to remember.'}
+ {
+  src:'https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778228/Snapchat-1362507004.jpg',
+  caption:'One for the memory books.'
+ },
+ {
+  src:'https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778227/Snapchat-1642777979.jpg',
+  caption:'A day I wish I could replay.'
+ },
+ {
+  src:'https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778230/Snapchat-442687476.jpg',
+  caption:'A little moment, a big memory.'
+ },
+ {
+  src:'https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778229/Snapchat-1286306908.jpg',
+  caption:'Another beautiful memory.'
+ },
+ {
+  src:'https://res.cloudinary.com/ibkbgqsc/image/upload/v1798778228/IMG_20260912_001923_093.jpg',
+  caption:'One more moment to remember.'
+ }
 ];
 
 // Add the audio URL here when ready.
@@ -453,7 +475,7 @@ function renderMemory() {
  const item = memories[photoIndex];
 
  $('memoryPhoto').innerHTML = item.src
-  ? `<img src="${item.src}" alt="Memory ${photoIndex+1}">`
+  ? `<img src="${item.src}" alt="Memory ${photoIndex+1}" loading="lazy">`
   : '<div class="placeholder">Add your photo here ✦</div>';
 
  $('photoCaption').textContent = item.caption;
