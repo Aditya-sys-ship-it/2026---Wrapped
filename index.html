@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
 <title>Our 2026 Wrapped ❤️</title>
 
 <style>
@@ -89,37 +91,37 @@ button:active {
   transform: scale(0.97);
 }
 
-.photo {
-  width: min(85vw, 340px);
-  height: 390px;
-  object-fit: cover;
-  border-radius: 20px;
-  border: 2px solid #c98298;
-  box-shadow: 0 12px 40px #0008;
-  margin: 18px 0;
-}
-
+/* PHOTO DISPLAY - PRESERVES ORIGINAL IMAGE PROPORTIONS */
+.photo,
 .memory-photo {
-  width: min(85vw, 350px);
-  height: 420px;
-  object-fit: cover;
+  display: block;
+  width: min(88vw, 380px);
+  height: auto;
+  max-height: 65vh;
+  object-fit: contain;
+  object-position: center;
   border-radius: 20px;
   border: 2px solid #c98298;
   box-shadow: 0 12px 40px #0008;
-  margin: 18px 0;
+  margin: 18px auto;
+  background: #2b0b18;
 }
 
 .dots {
   display: flex;
-  gap: 9px;
+  justify-content: center;
+  gap: 10px;
   margin: 15px;
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   background: #805063;
   border-radius: 50%;
+  border: none;
+  padding: 0;
+  margin: 0;
 }
 
 .dot.active {
@@ -156,6 +158,18 @@ button:active {
   margin-top: 24px;
   font-size: 0.8rem;
   color: #c68a9d;
+}
+
+@media(max-height: 700px) {
+  .screen {
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+
+  .photo,
+  .memory-photo {
+    max-height: 48vh;
+  }
 }
 </style>
 </head>
@@ -201,7 +215,12 @@ button:active {
   <div class="eyebrow">Little moments, forever memories</div>
   <h2>Our memories 📸</h2>
 
-  <img class="memory-photo" id="memoryImage" src="" alt="Memory photo">
+  <img
+    class="memory-photo"
+    id="memoryImage"
+    src=""
+    alt="Memory photo"
+  >
 
   <p id="memoryCaption"></p>
 
@@ -228,7 +247,11 @@ button:active {
 
   <p id="songMessage">This space is waiting for our song.</p>
 
-  <audio id="songPlayer" controls style="width: min(90%, 350px); margin:20px; display:none;"></audio>
+  <audio
+    id="songPlayer"
+    controls
+    style="width:min(90%,350px); margin:20px; display:none;"
+  ></audio>
 
   <button class="secondary" data-go="memories">Back</button>
   <button data-go="letter">Read your letter 💌</button>
@@ -241,15 +264,15 @@ button:active {
   <h2>For you 💌</h2>
 
   <div class="letter-card">
-    Hey you,
+Hey you,
 
-    Every little moment has found a place in my heart. The laughs, the random conversations, the memories, and even the ordinary days became special because they were shared with you.
+Every little moment has found a place in my heart. The laughs, the random conversations, the memories, and even the ordinary days became special because they were shared with you.
 
-    Thank you for being part of my 2026.
+Thank you for being part of my 2026.
 
-    Here's to more memories, more laughter, and more little moments together.
+Here's to more memories, more laughter, and more little moments together.
 
-    With love ❤️
+With love ❤️
   </div>
 
   <button class="secondary" data-go="song">Back</button>
@@ -303,6 +326,7 @@ function show(id) {
   screens.forEach(screen => screen.classList.remove("active"));
 
   const target = document.getElementById(id);
+
   if (target) {
     target.classList.add("active");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -348,9 +372,15 @@ function renderMemory() {
   document.getElementById("memoryImage").src = memory.image;
   document.getElementById("memoryCaption").textContent = memory.caption;
 
-  document.getElementById("memoryDots").innerHTML = memories.map((_, index) =>
-    `<span class="dot ${index === currentMemory ? "active" : ""}"></span>`
-  ).join("");
+  document.getElementById("memoryDots").innerHTML =
+    memories.map((_, index) =>
+      `<button
+        class="dot ${index === currentMemory ? "active" : ""}"
+        aria-label="Show memory ${index + 1}"
+        aria-current="${index === currentMemory ? "true" : "false"}"
+        data-memory-index="${index}"
+      ></button>`
+    ).join("");
 }
 
 document.getElementById("nextMemory").addEventListener("click", () => {
@@ -363,6 +393,15 @@ document.getElementById("prevMemory").addEventListener("click", () => {
   renderMemory();
 });
 
+document.getElementById("memoryDots").addEventListener("click", event => {
+  const dot = event.target.closest("[data-memory-index]");
+
+  if (dot) {
+    currentMemory = Number(dot.dataset.memoryIndex);
+    renderMemory();
+  }
+});
+
 renderMemory();
 
 
@@ -372,9 +411,12 @@ const SONG_URL = "";
 
 if (SONG_URL.trim() !== "") {
   const player = document.getElementById("songPlayer");
+
   player.src = SONG_URL;
   player.style.display = "block";
-  document.getElementById("songMessage").textContent = "Press play and enjoy our song ❤️";
+
+  document.getElementById("songMessage").textContent =
+    "Press play and enjoy our song ❤️";
 }
 </script>
 
